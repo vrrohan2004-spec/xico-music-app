@@ -1665,9 +1665,44 @@
   }
 
   function openPlayer() {
+    const overlay = $('player-overlay');
+    const sheet = overlay ? overlay.querySelector('.player-sheet') : null;
+    const mini = $('mini-player');
     isPlayerOpen = true;
-    $('player-overlay').classList.add('is-open');
-    $('player-overlay').setAttribute('aria-hidden', 'false');
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+
+    // Smooth GPU FLIP morph expansion straight out of the Mini Player bar
+    if (sheet && mini && !mini.hidden) {
+      const mRect = mini.getBoundingClientRect();
+      const sRect = sheet.getBoundingClientRect();
+      if (mRect.height > 10 && sRect.height > 100) {
+        const dx = (mRect.left + mRect.width / 2) - (sRect.left + sRect.width / 2);
+        const dy = (mRect.top + mRect.height / 2) - (sRect.top + sRect.height / 2);
+        const sx = Math.max(0.75, Math.min(1, mRect.width / sRect.width));
+        const sy = Math.max(0.08, Math.min(1, mRect.height / sRect.height));
+        sheet.style.transition = 'none';
+        sheet.style.transformOrigin = '50% 50%';
+        sheet.style.borderRadius = '24px';
+        sheet.style.opacity = '0.88';
+        sheet.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+        void sheet.offsetWidth;
+        requestAnimationFrame(() => {
+          sheet.style.transition = 'transform 460ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 460ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease';
+          sheet.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
+          sheet.style.borderRadius = '';
+          sheet.style.opacity = '1';
+        });
+        setTimeout(() => {
+          if (isPlayerOpen) {
+            sheet.style.transition = '';
+            sheet.style.transform = '';
+            sheet.style.opacity = '';
+          }
+        }, 490);
+      }
+    }
+
     syncHeroVideoPlayback();
     if (!hasActiveTrack()) {
       syncPlayerUI();
@@ -1678,13 +1713,43 @@
   }
 
   function closePlayer() {
+    const overlay = $('player-overlay');
+    const sheet = overlay ? overlay.querySelector('.player-sheet') : null;
+    const mini = $('mini-player');
     isPlayerOpen = false;
-    $('player-overlay').classList.remove('is-open');
-    $('player-overlay').setAttribute('aria-hidden', 'true');
     if (vizFrame) {
       cancelAnimationFrame(vizFrame);
       vizFrame = null;
     }
+
+    if (sheet && mini && !mini.hidden) {
+      const mRect = mini.getBoundingClientRect();
+      const sRect = sheet.getBoundingClientRect();
+      if (mRect.height > 10 && sRect.height > 100) {
+        const dx = (mRect.left + mRect.width / 2) - (sRect.left + sRect.width / 2);
+        const dy = (mRect.top + mRect.height / 2) - (sRect.top + sRect.height / 2);
+        const sx = Math.max(0.75, Math.min(1, mRect.width / sRect.width));
+        const sy = Math.max(0.08, Math.min(1, mRect.height / sRect.height));
+        sheet.style.transition = 'transform 380ms cubic-bezier(0.32, 0.72, 0, 1), border-radius 380ms cubic-bezier(0.32, 0.72, 0, 1), opacity 300ms ease';
+        sheet.style.borderRadius = '24px';
+        sheet.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`;
+        sheet.style.opacity = '0';
+        setTimeout(() => {
+          overlay.classList.remove('is-open');
+          overlay.setAttribute('aria-hidden', 'true');
+          sheet.style.transition = '';
+          sheet.style.transform = '';
+          sheet.style.borderRadius = '';
+          sheet.style.opacity = '';
+        }, 380);
+        syncVideoCanvas();
+        syncHeroVideoPlayback();
+        return;
+      }
+    }
+
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
     syncVideoCanvas();
     syncHeroVideoPlayback();
   }

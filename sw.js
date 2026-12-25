@@ -1,12 +1,12 @@
-const CACHE_NAME = 'xico-music-v58';
+const CACHE_NAME = 'xico-music-v59';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=58',
-  './data.js?v=58',
-  './localdb.js?v=58',
-  './audio.js?v=58',
-  './app.js?v=58',
+  './styles.css?v=59',
+  './data.js?v=59',
+  './localdb.js?v=59',
+  './audio.js?v=59',
+  './app.js?v=59',
   './assets/images/songs/katchi-sera.jpg',
   './assets/images/songs/sithira-puthiri.jpg',
   './assets/images/songs/faded.jpg',

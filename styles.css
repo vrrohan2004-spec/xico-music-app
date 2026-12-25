@@ -4966,3 +4966,21 @@ html, body {
   0%   { opacity: 0; transform: translate3d(-20px, 6px, 0); }
   100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
+
+/* ============================================================================
+   Xico v59 — Mini Player Corner Progress Clipping & Smooth Morph Polish
+   ============================================================================ */
+
+.mini-player {
+  border-radius: 22px !important;
+  overflow: hidden !important;
+  -webkit-clip-path: inset(0 round 22px);
+  clip-path: inset(0 round 22px);
+}
+
+.mini-progress-track {
+  margin: 0 18px !important;
+  width: calc(100% - 36px) !important;
+  border-radius: 9999px !important;
+  overflow: hidden !important;
+}
