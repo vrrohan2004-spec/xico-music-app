@@ -1414,7 +1414,27 @@
       syncHeroVideoPlayback();
     }
     syncPlayerUI();
-    if (isPlayerOpen) startVisualizer();
+    if (isPlayerOpen) {
+      triggerTrackChangeAnim(opts.dir || 'next');
+      startVisualizer();
+    }
+  }
+
+  function triggerTrackChangeAnim(dir = 'next') {
+    const cls = dir === 'prev' ? 'is-swap-prev' : 'is-swap-next';
+    const els = [$('player-bg-img'), $('player-title'), $('player-sub'), $('album-stage')];
+    els.forEach(el => {
+      if (!el) return;
+      el.classList.remove('is-swap-next', 'is-swap-prev');
+      void el.offsetWidth;
+      el.classList.add(cls);
+    });
+    clearTimeout(window.__xicoSwapTimer);
+    window.__xicoSwapTimer = setTimeout(() => {
+      els.forEach(el => {
+        if (el) el.classList.remove('is-swap-next', 'is-swap-prev');
+      });
+    }, 520);
   }
 
   function togglePlayPause() {
@@ -1458,7 +1478,7 @@
     if (!queue.length) return;
     if (isShuffle && queue.length > 1) {
       const others = queue.filter(id => id !== currentTrackId);
-      playTrack(others[Math.floor(Math.random() * others.length)], { context: currentContextName });
+      playTrack(others[Math.floor(Math.random() * others.length)], { context: currentContextName, dir: 'next' });
       return;
     }
     const idx = queue.indexOf(currentTrackId);
@@ -1489,7 +1509,7 @@
     }
     const idx = queue.indexOf(currentTrackId);
     const prevIdx = (idx - 1 + queue.length) % queue.length;
-    playTrack(queue[prevIdx], { context: currentContextName });
+    playTrack(queue[prevIdx], { context: currentContextName, dir: 'prev' });
   }
 
   function toggleFavorite(id) {

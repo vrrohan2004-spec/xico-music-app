@@ -4908,3 +4908,61 @@ html, body {
   font-size: 13px;
   color: #a1a1aa;
 }
+
+/* ============================================================================
+   Xico v58 — Smooth Directional Song-Change Transition Animation (90/120 FPS)
+   ============================================================================ */
+
+#player-bg-img.is-swap-next {
+  animation: xicoBgSwapNext 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#player-bg-img.is-swap-prev {
+  animation: xicoBgSwapPrev 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes xicoBgSwapNext {
+  0%   { opacity: 0.25; transform: translate3d(28px, 0, 0) scale(1.06); }
+  100% { opacity: 1;    transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes xicoBgSwapPrev {
+  0%   { opacity: 0.25; transform: translate3d(-28px, 0, 0) scale(1.06); }
+  100% { opacity: 1;    transform: translate3d(0, 0, 0) scale(1); }
+}
+
+#album-stage.is-swap-next {
+  animation: xicoStageSwapNext 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#album-stage.is-swap-prev {
+  animation: xicoStageSwapPrev 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes xicoStageSwapNext {
+  0%   { opacity: 0.3; transform: translate3d(38px, 0, 0) scale(0.92); }
+  100% { opacity: 1;   transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes xicoStageSwapPrev {
+  0%   { opacity: 0.3; transform: translate3d(-38px, 0, 0) scale(0.92); }
+  100% { opacity: 1;   transform: translate3d(0, 0, 0) scale(1); }
+}
+
+#player-title.is-swap-next,
+#player-sub.is-swap-next {
+  animation: xicoTextSwapNext 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#player-title.is-swap-prev,
+#player-sub.is-swap-prev {
+  animation: xicoTextSwapPrev 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+#player-sub.is-swap-next,
+#player-sub.is-swap-prev {
+  animation-delay: 45ms;
+}
+
+@keyframes xicoTextSwapNext {
+  0%   { opacity: 0; transform: translate3d(20px, 6px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes xicoTextSwapPrev {
+  0%   { opacity: 0; transform: translate3d(-20px, 6px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
