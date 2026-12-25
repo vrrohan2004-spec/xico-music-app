@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Xico" />
+  <meta name="description" content="Xico — Glassmorphic AI music player, mood companion, and local song library." />
+  <title>Xico — AI Music Studio</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/app-icon-192.png?v=7" />
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/images/app-icon-512.png?v=7" />
+  <link rel="apple-touch-icon" href="assets/images/app-icon-512.png?v=7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=57" />
+</head>
+<body>
+  <!-- Minimal Animated Xico Logo Splash Screen -->
+  <div class="splash-screen" id="splash-screen" aria-label="Loading Xico">
+    <img class="splash-logo-img" src="assets/images/app-logo.png" alt="Xico" />
+  </div>
+
+  <!-- Animated Crescent Moon Black Background -->
+  <div class="moon-bg-layer" aria-hidden="true">
+    <img class="moon-bg-img" src="assets/images/bg-moon.jpg" alt="" />
+    <div class="moon-bg-scrim"></div>
+  </div>
+
+  <!-- Subtle Ambient Lighting Orbs -->
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <div class="shell-scroll" id="shell-scroll">
+      <!-- Shared Mobile App Header -->
+      <header class="app-header">
+        <div class="header-filter-pills" id="header-filter-pills" role="tablist" aria-label="Content filter">
+          <button type="button" class="hf-pill is-active" data-hfilter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="hf-pill" data-hfilter="music" role="tab" aria-selected="false">Music</button>
+          <button type="button" class="hf-pill" data-hfilter="podcasts" role="tab" aria-selected="false">Podcasts</button>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="icon-circle-btn" id="notif-btn" aria-label="Notifications">
+            <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+            <span class="notif-dot" id="notif-dot"></span>
+          </button>
+
+          <button type="button" class="avatar-btn" data-nav="profile" aria-label="Open profile">
+            <img id="header-avatar-img" src="assets/images/avatar-maya.png" alt="Profile avatar" />
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW: HOME DASHBOARD -->
+      <main id="view-home" class="view" role="tabpanel" aria-label="Home">
+        <section class="glass-section">
+          <div>
+            <h1 class="display-title" id="greeting-title">Good evening, Maya</h1>
+            <p class="subtitle">Your AI soundscape is tuned for calm midnight focus and acoustic warmth.</p>
+          </div>
+        </section>
+
+        <!-- Featured Hero Mix (4-Card Left/Right Swipe Carousel) -->
+        <section aria-labelledby="featured-heading" class="hero-carousel-wrap">
+          <div class="hero-carousel" id="hero-carousel">
+            <!-- Slide 1: Midnight Frequencies (Live Cyberpunk Video) -->
+            <div class="hero-card hero-card-video hero-slide">
+              <video class="hero-video-bg" id="hero-video-bg" autoplay loop muted playsinline preload="auto" poster="assets/images/hero-midnight.png">
+                <source src="assets/video/hero-cyberpunk.mp4" type="video/mp4" />
+              </video>
+              <img class="hero-bg hero-fallback-img" id="hero-fallback-img" src="assets/images/hero-midnight.png" alt="Midnight Frequencies cyberpunk soundwave artwork" />
+              <div class="hero-scrim" aria-hidden="true"></div>
+              <div class="hero-content">
+                <div>
+                  <span class="ai-badge">
+                    <span class="material-symbols-outlined icon-filled" aria-hidden="true">auto_awesome</span>
+                    AI Featured Mix
+                  </span>
+                  <h2 id="featured-heading" class="hero-title">Midnight Frequencies</h2>
+                  <p class="hero-desc">
+                    16 tracks — Sai Abhyankkar, Alan Walker &amp; Tamil indie hits with full-screen live music video canvas.
+                  </p>
+                </div>
+                <div class="hero-actions">
+                  <button type="button" class="btn-primary" id="play-hero-mix">
+                    <span class="material-symbols-outlined icon-filled" aria-hidden="true">play_arrow</span>
+                    <span>Play Mix</span>
+                  </button>
+                  <button type="button" class="btn-glass" id="refine-with-ai">
+                    <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+                    <span>Refine with AI</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: Sai Abhyankkar Essentials -->
+            <div class="hero-card hero-slide">
+              <img class="hero-bg" src="assets/images/songs/katchi-sera.jpg" alt="Sai Abhyankkar Essentials" loading="lazy" />
+              <div class="hero-scrim" aria-hidden="true"></div>
+              <div class="hero-content">
+                <div>
+                  <span class="ai-badge">
+                    <span class="material-symbols-outlined icon-filled" aria-hidden="true">verified</span>
+                    Artist Spotlight
+                  </span>
+                  <h2 class="hero-title">Sai Abhyankkar</h2>
+                  <p class="hero-desc">
+                    Katchi Sera, Aasa Kooda, Sithira Puthiri &amp; Radhimaa — all viral indie hits in one mix.
+                  </p>
+                </div>
+                <div class="hero-actions">
+                  <button type="button" class="btn-primary" data-hero-play="sai">
+                    <span class="material-symbols-outlined icon-filled" aria-hidden="true">play_arrow</span>
+                    <span>Play Mix</span>
+                  </button>
+                  <button type="button" class="btn-glass" data-hero-artist="Sai Abhyankkar">
+                    <span class="material-symbols-outlined" aria-hidden="true">person</span>
+                    <span>Artist Page</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 3: Alan Walker Night Drive -->
+            <div class="hero-card hero-slide">
+              <img class="hero-bg" src="assets/images/songs/faded.jpg" alt="Alan Walker Night Drive" loading="lazy" />
+              <div class="hero-scrim" aria-hidden="true"></div>
+              <div class="hero-content">
+                <div>
+                  <span class="ai-badge">
+                    <span class="material-symbols-outlined icon-filled" aria-hidden="true">bolt</span>
+                    Electronic Mix
+                  </span>
+                  <h2 class="hero-title">Alan Walker Drive</h2>
+                  <p class="hero-desc">
+                    Faded, Alone, Darkside &amp; On My Way — late-night EDM energy tuned for spatial audio.
+                  </p>
+                </div>
+                <div class="hero-actions">
+                  <button type="button" class="btn-primary" data-hero-play="alan">
+                    <span class="material-symbols-outlined icon-filled" aria-hidden="true">play_arrow</span>
+                    <span>Play Mix</span>
+                  </button>
+                  <button type="button" class="btn-glass" data-hero-artist="Alan Walker">
+                    <span class="material-symbols-outlined" aria-hidden="true">person</span>
+                    <span>Artist Page</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 4: Tamil Indie Vault -->
+            <div class="hero-card hero-slide">
+              <img class="hero-bg" src="assets/images/songs/aasamalli.jpg" alt="Tamil Indie Vault" loading="lazy" />
+              <div class="hero-scrim" aria-hidden="true"></div>
+              <div class="hero-content">
+                <div>
+                  <span class="ai-badge">
+                    <span class="material-symbols-outlined icon-filled" aria-hidden="true">music_note</span>
+                    Indie Curated
+                  </span>
+                  <h2 class="hero-title">Tamil Indie Vault</h2>
+                  <p class="hero-desc">
+                    Aasamalli, Aeroplane, Pesamale, Annakiliye &amp; acoustic gems saved offline for instant play.
+                  </p>
+                </div>
+                <div class="hero-actions">
+                  <button type="button" class="btn-primary" data-hero-play="tamil">
+                    <span class="material-symbols-outlined icon-filled" aria-hidden="true">play_arrow</span>
+                    <span>Play Mix</span>
+                  </button>
+                  <button type="button" class="btn-glass" data-hero-artist="Saurav Srisan">
+                    <span class="material-symbols-outlined" aria-hidden="true">explore</span>
+                    <span>Explore</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-dots" id="hero-dots" aria-label="Featured mix slides">
+            <button type="button" class="hero-dot is-active" data-slide="0" aria-label="Slide 1"></button>
+            <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+            <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+            <button type="button" class="hero-dot" data-slide="3" aria-label="Slide 4"></button>
+          </div>
+        </section>
+
+        <!-- Recently Played (Horizontal Rounded-Square Vinyl Disc Row) -->
+        <section class="glass-section" aria-labelledby="recent-heading">
+          <div class="section-header">
+            <h2 id="recent-heading" class="section-title">Recently Played</h2>
+            <button type="button" class="see-all-btn" id="recent-see-all">See All</button>
+          </div>
+          <div class="horiz-scroll-row" id="recent-tracks-list"></div>
+        </section>
+
+        <!-- Recommended Playlists (Horizontal Circle Avatar Row) -->
+        <section class="glass-section" aria-labelledby="playlists-heading">
+          <div class="section-header">
+            <h2 id="playlists-heading" class="section-title">Recommended Playlists</h2>
+            <button type="button" class="see-all-btn" id="playlists-see-all">See All</button>
+          </div>
+          <div class="horiz-scroll-row horiz-circle-row" id="playlists-grid"></div>
+        </section>
+
+        <!-- Trending Artists -->
+        <section class="glass-section" aria-labelledby="artists-heading">
+          <h2 id="artists-heading" class="section-title">Trending Artists</h2>
+          <div class="glass-panel" id="artists-list"></div>
+        </section>
+
+        <!-- Based on Your Listening / Popular Albums -->
+        <section class="glass-section" aria-labelledby="history-heading">
+          <div class="section-header">
+            <h2 id="history-heading" class="section-title">Based on Your Listening</h2>
+            <span class="section-meta secondary">Popular Albums</span>
+          </div>
+          <div class="glass-panel" id="albums-list"></div>
+        </section>
+      </main>
+
+      <!-- VIEW: EXPLORE -->
+      <main id="view-explore" class="view" role="tabpanel" aria-label="Explore" hidden>
+        <section class="glass-section">
+          <h1 class="display-title">Explore Moods</h1>
+
+          <form class="search-bar" id="dashboard-search-form" role="search">
+            <span class="material-symbols-outlined" style="color: var(--on-surface-variant);" aria-hidden="true">search</span>
+            <input id="dashboard-search" type="search" aria-label="Search songs, artists, or ask AI" placeholder="Search songs, artists, or mood..." autocomplete="off" />
+            <button type="button" class="mic-btn" id="search-mic-btn" aria-label="Voice search">
+              <span class="material-symbols-outlined" aria-hidden="true">mic</span>
+            </button>
+          </form>
+
+          <div id="search-results" class="search-results" hidden></div>
+
+          <div class="chip-row" id="mood-filter-chips" hidden style="display:none !important;"></div>
+        </section>
+
+        <section class="glass-section">
+          <h2 class="section-title">Soundscape Vibes</h2>
+          <div class="mood-grid" id="mood-grid"></div>
+        </section>
+
+        <section class="glass-section">
+          <div class="section-header">
+            <h2 class="section-title" id="explore-list-heading">All Tracks</h2>
+            <span class="section-meta accent" id="explore-count"></span>
+          </div>
+          <div class="glass-panel lib-compact-panel" id="explore-tracks-list"></div>
+        </section>
+      </main>
+
+      <!-- VIEW: AI MUSIC ASSISTANT -->
+      <main id="view-chat" class="view view-chat" role="tabpanel" aria-label="AI Chat" hidden>
+        <section class="ai-welcome-card">
+          <div class="ai-orb-icon">
+            <span class="material-symbols-outlined icon-filled" aria-hidden="true">auto_awesome</span>
+          </div>
+          <div>
+            <h1 class="section-title">Xico AI Music Companion</h1>
+            <p class="subtitle" style="margin-top: 4px;">
+              Ask in English or Tanglish for a mood, language, or artist — I'll curate playable tracks instantly.
+            </p>
+          </div>
+          <div class="prompt-chips">
+            <button type="button" class="prompt-chip" data-prompt="Play Sai Abhyankkar hits">"Sai Abhyankkar hits"</button>
+            <button type="button" class="prompt-chip" data-prompt="Play Alan Walker songs">"Alan Walker hits"</button>
+            <button type="button" class="prompt-chip" data-prompt="Calm late-night Tamil indie songs">"Calm late-night indie"</button>
+            <button type="button" class="prompt-chip" data-prompt="High energy Aeroplane vibe">"High energy vibe"</button>
+          </div>
+        </section>
+
+        <section id="chat-thread" class="chat-thread" aria-label="Conversation"></section>
+
+        <div class="ai-status-pill" id="ai-status-pill">
+          <span class="ai-dot d1"></span>
+          <span class="ai-dot d2"></span>
+          <span class="ai-dot d3"></span>
+          <span id="ai-status-text">Xico is ready for your next mood</span>
+        </div>
+      </main>
+
+      <!-- VIEW: LIBRARY -->
+      <main id="view-library" class="view" role="tabpanel" aria-label="Library" hidden>
+        <section class="glass-section">
+          <div class="section-header">
+            <div>
+              <h1 class="display-title">Your Library</h1>
+              <p class="subtitle">Favorites, custom playlists, and your local songs.</p>
+            </div>
+            <button type="button" class="btn-primary btn-sm" id="new-playlist-btn">
+              <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">add</span>
+              <span>New</span>
+            </button>
+          </div>
+
+          <input type="file" id="local-audio-input" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac,.opus" multiple hidden />
+          <input type="file" id="local-folder-input" accept="audio/*" webkitdirectory directory multiple hidden />
+          <input type="file" id="local-cover-input" accept="image/*" hidden />
+        </section>
+
+        <section class="lib-shelf">
+          <div class="section-header">
+            <h2 class="section-title lib-shelf-title">Playlists</h2>
+            <span class="section-meta" id="custom-pl-count"></span>
+          </div>
+          <div class="lib-horiz-row" id="lib-playlists-row"></div>
+        </section>
+
+        <section class="lib-shelf">
+          <div class="section-header">
+            <h2 class="section-title lib-shelf-title">Made for You</h2>
+          </div>
+          <div class="lib-mfy-carousel" id="lib-made-for-you-row"></div>
+          <div class="hero-dots" id="mfy-dots" aria-label="Made for You slides">
+            <button type="button" class="hero-dot is-active" data-mfy-slide="0" aria-label="Slide 1"></button>
+            <button type="button" class="hero-dot" data-mfy-slide="1" aria-label="Slide 2"></button>
+            <button type="button" class="hero-dot" data-mfy-slide="2" aria-label="Slide 3"></button>
+            <button type="button" class="hero-dot" data-mfy-slide="3" aria-label="Slide 4"></button>
+          </div>
+        </section>
+
+        <section class="lib-shelf">
+          <div class="section-header">
+            <h2 class="section-title lib-shelf-title">Recently Played</h2>
+          </div>
+          <div class="lib-horiz-row" id="lib-recent-row"></div>
+        </section>
+
+        <section class="glass-section" id="local-tracks-section" hidden>
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">My Uploaded Songs</h2>
+              <span class="section-meta accent" id="local-tracks-count"></span>
+              <span class="section-meta" id="local-storage-meta"></span>
+            </div>
+            <button type="button" class="btn-glass btn-sm" id="clear-local-btn">Clear</button>
+          </div>
+          <div class="glass-panel lib-compact-panel" id="local-tracks-list"></div>
+        </section>
+
+        <section class="glass-section">
+          <div class="upload-studio-frame" id="library-upload-frame">
+            <div class="upload-studio-card" id="add-local-audio-btn" role="button" tabindex="0" aria-label="Upload local songs">
+              <div class="upload-shimmer" aria-hidden="true"></div>
+              <div class="upload-orb-stage" aria-hidden="true">
+                <div class="upload-orb-ring ring-outer"></div>
+                <div class="upload-orb-ring ring-inner"></div>
+                <div class="upload-orb-core">
+                  <span class="material-symbols-outlined icon-filled">cloud_upload</span>
+                </div>
+              </div>
+              <div class="upload-studio-copy">
+                <div class="upload-studio-title">Drop or Upload Your Songs</div>
+                <div class="upload-studio-sub">MP3 · WAV · M4A · OGG · FLAC — saved offline in Library</div>
+              </div>
+              <div class="upload-eq-strip" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <div class="upload-studio-btns">
+                <span class="btn-upload-neon">
+                  <span class="material-symbols-outlined icon-filled" style="font-size:17px;">add</span>
+                  <span>Choose Songs</span>
+                </span>
+                <button type="button" class="btn-glass btn-sm folder-inline-btn" id="add-local-folder-btn" title="Select folder">
+                  <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">folder_open</span>
+                  <span>Folder</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- VIEW: PODCASTS -->
+      <main id="view-podcasts" class="view" role="tabpanel" aria-label="Podcasts" hidden>
+        <section class="glass-section">
+          <div class="section-header">
+            <div>
+              <h1 class="display-title">Podcasts</h1>
+              <p class="subtitle">Late-night talks, Tamil stories, music breakdowns &amp; deep focus shows.</p>
+            </div>
+          </div>
+
+          <div class="pod-hero-card">
+            <img class="pod-hero-art" src="assets/images/moods/mood-night.jpg" alt="Midnight Frequencies Podcast" />
+            <div class="pod-hero-scrim" aria-hidden="true"></div>
+            <div class="pod-hero-content">
+              <span class="lib-access-pill">NEW EPISODE · 38 MIN</span>
+              <h2 class="pod-hero-title">Midnight Sound Stories</h2>
+              <p class="pod-hero-sub">Behind the chords, vocals, and late-night studio sessions shaping indie music.</p>
+              <button type="button" class="btn-primary btn-sm" id="pod-hero-play-btn">
+                <span class="material-symbols-outlined icon-filled" style="font-size:18px;" aria-hidden="true">play_arrow</span>
+                <span>Listen Now</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="lib-shelf">
+          <div class="section-header">
+            <h2 class="section-title lib-shelf-title">Top Shows</h2>
+          </div>
+          <div class="lib-horiz-row" id="podcasts-shows-row"></div>
+        </section>
+
+        <section class="glass-section">
+          <div class="section-header">
+            <h2 class="section-title">Latest Episodes</h2>
+          </div>
+          <div class="glass-panel lib-compact-panel" id="podcasts-episodes-list"></div>
+        </section>
+      </main>
+
+      <!-- VIEW: ARTIST (Apple Music Liquid Glass Editorial Layout for every artist) -->
+      <main id="view-artist" class="view artist-view-editorial" role="tabpanel" aria-label="Artist" hidden>
+        <section class="artist-editorial-hero">
+          <img class="artist-editorial-bg" id="artist-page-photo" src="assets/images/songs/katchi-sera.jpg" alt="Artist photo" />
+          <div class="artist-editorial-scrim" aria-hidden="true"></div>
+
+          <button type="button" class="icon-circle-btn artist-top-back" id="artist-back-btn" aria-label="Back">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+
+          <button type="button" class="icon-circle-btn artist-top-more" id="artist-more-btn" aria-label="More options">
+            <span class="material-symbols-outlined">more_horiz</span>
+          </button>
+
+          <!-- Floating Liquid Glass Context Menu -->
+          <div class="artist-glass-menu" id="artist-glass-menu" hidden>
+            <div class="agm-top-row">
+              <button type="button" class="agm-quick-btn" id="agm-add-btn">
+                <span class="material-symbols-outlined">add_circle</span>
+                <span>Add</span>
+              </button>
+              <button type="button" class="agm-quick-btn agm-fav-pill" id="agm-fav-btn">
+                <span class="material-symbols-outlined icon-filled">star</span>
+                <span>Favorite</span>
+              </button>
+              <button type="button" class="agm-quick-btn" id="agm-share-btn">
+                <span class="material-symbols-outlined">ios_share</span>
+                <span>Share</span>
+              </button>
+            </div>
+            <div class="agm-divider"></div>
+            <button type="button" class="agm-row-btn" id="agm-playlist-btn">
+              <span class="material-symbols-outlined">playlist_add</span>
+              <span>Add to Playlist</span>
+            </button>
+            <button type="button" class="agm-row-btn" id="agm-playnext-btn">
+              <span class="material-symbols-outlined">queue_play_next</span>
+              <span>Play Next</span>
+            </button>
+            <button type="button" class="agm-row-btn" id="agm-playafter-btn">
+              <span class="material-symbols-outlined">playlist_play</span>
+              <span class="agm-row-stack">
+                <span>Play After</span>
+                <small id="agm-playafter-sub">All tracks</small>
+              </span>
+            </button>
+            <div class="agm-divider"></div>
+            <button type="button" class="agm-row-btn" id="agm-less-btn">
+              <span class="material-symbols-outlined">thumb_down</span>
+              <span>Suggest Less</span>
+            </button>
+          </div>
+
+          <div class="artist-editorial-overlay">
+            <h1 class="artist-editorial-name" id="artist-page-name">Artist</h1>
+            <p class="artist-editorial-sub" id="artist-page-sub">Verified Artist</p>
+            <p class="artist-editorial-meta" id="artist-page-meta">2026 · Spatial · Lossless</p>
+
+            <div class="artist-editorial-actions">
+              <button type="button" class="artist-circle-action" id="artist-shuffle-btn" aria-label="Shuffle">
+                <span class="material-symbols-outlined">shuffle</span>
+              </button>
+              <button type="button" class="artist-play-pill" id="artist-play-all-btn">
+                <span class="material-symbols-outlined icon-filled" style="font-size:20px;">play_arrow</span>
+                <span>Play</span>
+              </button>
+              <button type="button" class="artist-circle-action" id="artist-follow-btn" aria-label="Follow artist">
+                <span class="material-symbols-outlined" id="artist-follow-icon">add</span>
+              </button>
+            </div>
+
+            <p class="artist-editorial-bio" id="artist-page-bio">
+              Featured artist on Xico — spatial soundscapes &amp; official tracks.
+            </p>
+          </div>
+        </section>
+
+        <section class="glass-section artist-songs-section">
+          <div class="section-header">
+            <h2 class="section-title">Popular Songs</h2>
+            <span class="section-meta" id="artist-songs-count"></span>
+          </div>
+          <div class="glass-panel lib-compact-panel" id="artist-page-songs"></div>
+        </section>
+      </main>
+
+      <!-- VIEW: SETTINGS SUBPAGE (Dedicated page for Account, Notifications, Security, Theme, Help) -->
+      <main id="view-settings" class="view" role="tabpanel" aria-label="Settings" hidden>
+        <section class="glass-section">
+          <div class="settings-top-bar">
+            <button type="button" class="icon-circle-btn" id="settings-back-btn" aria-label="Back to Profile">
+              <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <h1 class="display-title settings-page-title" id="settings-page-title">Settings</h1>
+          </div>
+          <div id="settings-page-body" class="settings-page-body"></div>
+        </section>
+      </main>
+
+      <!-- VIEW: MY LIKES (Dedicated full page for liked songs) -->
+      <main id="view-likes" class="view" role="tabpanel" aria-label="My Likes" hidden>
+        <section class="likes-hero-card">
+          <button type="button" class="icon-circle-btn likes-back-btn" id="likes-back-btn" aria-label="Back to Library">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <div class="likes-hero-heart" aria-hidden="true">
+            <span class="material-symbols-outlined icon-filled">favorite</span>
+          </div>
+          <div class="likes-hero-copy">
+            <span class="lib-access-pill">PLAYLIST</span>
+            <h1 class="likes-hero-title">My Likes</h1>
+            <p class="likes-hero-meta" id="likes-page-count">0 songs · Saved offline</p>
+          </div>
+        </section>
+
+        <section class="artist-actions-row">
+          <button type="button" class="btn-primary" id="likes-play-all-btn">
+            <span class="material-symbols-outlined icon-filled" style="font-size:20px;">play_arrow</span>
+            <span>Play All</span>
+          </button>
+          <button type="button" class="btn-glass" id="likes-shuffle-btn">
+            <span class="material-symbols-outlined" style="font-size:19px;">shuffle</span>
+            <span>Shuffle</span>
+          </button>
+        </section>
+
+        <section class="glass-section">
+          <div class="glass-panel lib-compact-panel" id="likes-page-list"></div>
+        </section>
+      </main>
+
+      <!-- VIEW: PROFILE -->
+      <main id="view-profile" class="view" role="tabpanel" aria-label="Profile" hidden>
+        <section class="glass-panel">
+          <div class="profile-hero">
+            <input type="file" id="profile-photo-input" accept="image/*" hidden />
+            <button type="button" class="profile-avatar-upload-btn" id="profile-photo-btn" aria-label="Upload profile photo" title="Change profile photo">
+              <img id="profile-avatar-img" src="assets/images/avatar-maya.png" alt="User avatar" />
+              <span class="profile-cam-badge" aria-hidden="true">
+                <span class="material-symbols-outlined icon-filled">photo_camera</span>
+              </span>
+            </button>
+            <div class="track-info">
+              <h1 class="section-title" id="profile-display-name">Maya</h1>
+              <p class="subtitle">Xico Spatial Member · Lossless 24-bit</p>
+              <div style="display:flex; gap:8px; margin-top:6px;">
+                <button type="button" class="btn-glass btn-sm" id="change-photo-link" style="padding:4px 10px; font-size:11.5px;">Change Photo</button>
+                <button type="button" class="btn-glass btn-sm" id="remove-photo-btn" style="padding:4px 10px; font-size:11.5px;" hidden>Remove</button>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <input type="text" class="inline-input" id="profile-name-input" placeholder="Your name" maxlength="24" aria-label="Edit display name" />
+            <button type="button" class="btn-primary btn-sm" id="save-name-btn">Save</button>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="Listening stats">
+          <div class="stat-card">
+            <div class="stat-value" id="stat-plays">0</div>
+            <div class="stat-label">Tracks Played</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-favs">0</div>
+            <div class="stat-label">Favorites</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value" id="stat-mins">0</div>
+            <div class="stat-label">Minutes</div>
+          </div>
+        </section>
+
+        <section class="profile-menu-section" aria-label="Account & Settings">
+          <button type="button" class="profile-menu-row" data-pmenu="account">
+            <span class="material-symbols-outlined icon-filled" aria-hidden="true">person</span>
+            <span>Account</span>
+          </button>
+          <button type="button" class="profile-menu-row" data-pmenu="notifications">
+            <span class="material-symbols-outlined icon-filled" aria-hidden="true">notifications</span>
+            <span>Notifications</span>
+          </button>
+          <button type="button" class="profile-menu-row" data-pmenu="security">
+            <span class="material-symbols-outlined icon-filled" aria-hidden="true">verified_user</span>
+            <span>Security</span>
+          </button>
+          <button type="button" class="profile-menu-row" data-pmenu="theme">
+            <span class="material-symbols-outlined icon-filled" aria-hidden="true">palette</span>
+            <span>Theme</span>
+          </button>
+          <button type="button" class="profile-menu-row" data-pmenu="help">
+            <span class="material-symbols-outlined icon-filled" aria-hidden="true">help</span>
+            <span>Help</span>
+          </button>
+          <button type="button" class="profile-menu-row" data-pmenu="logout">
+            <span class="material-symbols-outlined icon-filled" aria-hidden="true">logout</span>
+            <span>Log Out</span>
+          </button>
+
+          <!-- Compact Audio Controls Drawer (toggled via Account / Notifications or kept accessible) -->
+          <div class="glass-panel profile-audio-drawer" id="profile-audio-drawer" hidden>
+            <div class="setting-row">
+              <div class="setting-left">
+                <div class="setting-icon"><span class="material-symbols-outlined icon-filled">spatial_audio</span></div>
+                <div>
+                  <div class="track-title" style="font-size:14px;">Spatial Audio Panning</div>
+                  <div class="track-sub">Subtle 3D stereo drift &amp; warm reverb</div>
+                </div>
+              </div>
+              <button type="button" role="switch" id="toggle-spatial" class="switch" aria-checked="true" aria-label="Toggle spatial audio"></button>
+            </div>
+            <div class="divider"></div>
+            <div class="setting-row">
+              <div class="setting-left">
+                <div class="setting-icon"><span class="material-symbols-outlined">volume_up</span></div>
+                <div style="flex:1; min-width:110px;">
+                  <div class="track-title" style="font-size:14px;">Master Volume</div>
+                  <input type="range" id="volume-slider" class="seek-slider" min="0" max="1" step="0.01" value="0.78" style="margin-top:6px;" aria-label="Master volume" />
+                </div>
+              </div>
+              <span class="track-duration" id="volume-pct">78%</span>
+            </div>
+            <div class="divider"></div>
+            <div class="setting-row">
+              <div class="setting-left">
+                <div class="setting-icon"><span class="material-symbols-outlined">bedtime</span></div>
+                <div>
+                  <div class="track-title" style="font-size:14px;">Sleep Timer</div>
+                  <div class="track-sub" id="sleep-status">Off</div>
+                </div>
+              </div>
+              <button type="button" class="btn-glass btn-sm" id="sleep-timer-btn">Cycle</button>
+            </div>
+            <div class="divider"></div>
+            <div class="setting-row">
+              <div class="setting-left">
+                <div class="setting-icon"><span class="material-symbols-outlined">restart_alt</span></div>
+                <div>
+                  <div class="track-title" style="font-size:14px;">Reset App Data</div>
+                  <div class="track-sub">Clear saved chat, likes &amp; playlists</div>
+                </div>
+              </div>
+              <button type="button" class="btn-glass btn-sm" id="reset-data-btn">Reset</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- AI Chat Composer (shown only on AI Chat tab) -->
+    <div class="chat-composer-wrap" id="chat-composer-wrap" hidden>
+      <form class="chat-composer" id="chat-form">
+        <button type="button" class="mic-btn" id="chat-voice-btn" aria-label="Voice input">
+          <span class="material-symbols-outlined" aria-hidden="true">mic</span>
+        </button>
+        <input id="chat-input" type="text" placeholder="Ask Xico for a mood or song..." aria-label="Ask Xico AI for music" autocomplete="off" />
+        <button type="submit" class="chat-send-btn" aria-label="Send message">
+          <span class="material-symbols-outlined icon-filled" aria-hidden="true">arrow_upward</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Mini-Player (shown when browsing outside AI Chat & track active) -->
+    <div class="mini-player" id="mini-player" hidden>
+      <div class="mini-progress-track">
+        <div class="mini-progress-fill" id="mini-progress-fill"></div>
+      </div>
+      <div class="mini-player-inner">
+        <button type="button" class="mini-player-open" id="mini-player-open" aria-label="Expand music player">
+          <img id="mini-cover" src="assets/images/songs/aasamalli.jpg" alt="" />
+          <div class="track-info">
+            <div class="track-title" id="mini-title" style="font-size:13.5px;">Aasamalli</div>
+            <div class="track-sub" id="mini-artist" style="font-size:11.5px;">Saurav Srisan, Tanisha Gnanavel</div>
+          </div>
+        </button>
+        <button type="button" class="mini-action-btn" id="mini-prev-btn" aria-label="Previous track">
+          <span class="material-symbols-outlined icon-filled" aria-hidden="true">skip_previous</span>
+        </button>
+        <button type="button" class="mini-play-btn" id="mini-play-btn" aria-label="Play or pause">
+          <span class="material-symbols-outlined icon-filled" id="mini-play-icon" aria-hidden="true">play_arrow</span>
+        </button>
+        <button type="button" class="mini-action-btn" id="mini-next-btn" aria-label="Next track">
+          <span class="material-symbols-outlined icon-filled" aria-hidden="true">skip_next</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Glass Bottom Navigation Bar + Now Playing Pill -->
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <div class="bottom-nav-pill" role="tablist" aria-label="App sections">
+        <button type="button" role="tab" class="nav-tab" data-nav="home" aria-selected="true" aria-label="Home">
+          <span class="material-symbols-outlined" aria-hidden="true">home</span>
+          <span class="tab-label">Home</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" data-nav="explore" aria-selected="false" aria-label="Explore">
+          <span class="material-symbols-outlined" aria-hidden="true">explore</span>
+          <span class="tab-label">Explore</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" data-nav="chat" aria-selected="false" aria-label="AI Chat">
+          <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+          <span class="tab-label">AI Chat</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" data-nav="library" aria-selected="false" aria-label="Library">
+          <span class="material-symbols-outlined" aria-hidden="true">library_music</span>
+          <span class="tab-label">Library</span>
+        </button>
+        <button type="button" role="tab" class="nav-tab" data-nav="profile" aria-selected="false" aria-label="Profile">
+          <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          <span class="tab-label">Profile</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Full-Screen Music Player Overlay (Full-Bleed Song Art + Glass Control Card) -->
+  <div class="player-overlay" id="player-overlay" aria-hidden="true">
+    <div class="player-sheet player-sheet-fullbleed" role="dialog" aria-modal="true" aria-label="Full-Screen Music Player">
+      <div class="player-backdrop player-backdrop-fullbleed" aria-hidden="true">
+        <img id="player-bg-img" src="assets/images/songs/aasamalli.jpg" alt="" />
+        <div class="player-yt-stage" id="player-yt-stage" hidden>
+          <iframe id="player-yt-iframe" class="player-yt-iframe" title="Song music video canvas" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen="false" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="player-fullbleed-scrim"></div>
+      </div>
+
+      <!-- Hidden img kept in sync for cover compatibility -->
+      <div class="album-stage" id="album-stage" hidden>
+        <img id="player-cover-img" src="assets/images/songs/aasamalli.jpg" alt="Album artwork" />
+      </div>
+
+      <header class="player-header">
+        <button type="button" class="player-icon-ghost" id="close-player-btn" aria-label="Minimize player">
+          <span class="material-symbols-outlined" aria-hidden="true">keyboard_arrow_down</span>
+        </button>
+        <div class="player-context">
+          <span class="player-context-kicker">Playing from Xico AI</span>
+          <span class="player-context-name" id="player-context-name">Tamil Indie Hits</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <button type="button" class="player-icon-ghost player-video-toggle is-active" id="player-video-toggle" aria-label="Toggle live music video background" title="Video Canvas ON/OFF">
+            <span class="material-symbols-outlined icon-filled" id="player-video-icon" aria-hidden="true" style="font-size:20px;">videocam</span>
+          </button>
+          <button type="button" class="player-icon-ghost" id="player-ask-ai-btn" aria-label="Ask Xico AI about this track" style="color: var(--primary);">
+            <span class="material-symbols-outlined icon-filled" aria-hidden="true">auto_awesome</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Open Full-Bleed Center Stage (shows song art clearly; holds Lyrics/Queue drawer when toggled) -->
+      <main class="player-center-open">
+        <div id="lyrics-panel" class="disclosure-panel player-floating-drawer" hidden></div>
+        <div id="queue-panel" class="disclosure-panel player-floating-drawer" hidden></div>
+      </main>
+
+      <!-- Bottom Layout matching user's exact glass control card screenshot -->
+      <section class="player-bottom-card-dock">
+        <div class="player-meta-row">
+          <div class="track-info">
+            <h2 class="player-track-title" id="player-title">Aasamalli</h2>
+            <p class="player-track-sub" id="player-sub">Saurav Srisan, Tanisha Gnanavel · Tamil Indie Pop</p>
+          </div>
+          <button type="button" class="fav-float-btn" id="player-fav-btn" aria-label="Favorite track">
+            <span class="material-symbols-outlined" id="player-fav-icon" aria-hidden="true">favorite</span>
+          </button>
+        </div>
+
+        <!-- Live Violet-Blue Audio Waveform Visualizer -->
+        <div class="visualizer-wrap" aria-label="Audio waveform visualizer">
+          <canvas id="waveform-canvas" width="380" height="42"></canvas>
+        </div>
+
+        <!-- Glassmorphism Control Panel -->
+        <section class="player-controls-card player-controls-card-glass">
+          <div class="seek-wrap">
+            <input type="range" id="seek-slider" class="seek-slider" min="0" max="231" value="0" aria-label="Seek track position" />
+            <div class="time-row">
+              <span id="time-current">0:00</span>
+              <span id="time-total">3:51</span>
+            </div>
+          </div>
+
+          <div class="transport-row">
+            <button type="button" class="transport-btn" id="shuffle-btn" aria-label="Shuffle">
+              <span class="material-symbols-outlined" aria-hidden="true">shuffle</span>
+            </button>
+            <button type="button" class="transport-btn main-skip" id="prev-btn" aria-label="Previous track">
+              <span class="material-symbols-outlined icon-filled" aria-hidden="true">skip_previous</span>
+            </button>
+            <button type="button" class="play-main-btn" id="play-pause-btn" aria-label="Play track">
+              <span class="material-symbols-outlined icon-filled" id="play-pause-icon" aria-hidden="true">play_arrow</span>
+            </button>
+            <button type="button" class="transport-btn main-skip" id="next-btn" aria-label="Next track">
+              <span class="material-symbols-outlined icon-filled" aria-hidden="true">skip_next</span>
+            </button>
+            <button type="button" class="transport-btn" id="repeat-btn" aria-label="Repeat">
+              <span class="material-symbols-outlined" id="repeat-icon" aria-hidden="true">repeat</span>
+            </button>
+          </div>
+
+          <div class="player-tools-row">
+            <button type="button" class="tool-pill" id="toggle-lyrics-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">lyrics</span>
+              <span>Lyrics</span>
+            </button>
+            <span class="quality-label" id="player-quality">MP3 · 192 kbps</span>
+            <button type="button" class="tool-pill" id="toggle-queue-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">queue_music</span>
+              <span>Queue</span>
+            </button>
+          </div>
+        </section>
+
+        <footer class="player-footer player-footer-tight" id="player-spatial-footer">Spatial Audio Active · 3D Drift</footer>
+      </section>
+    </div>
+  </div>
+
+  <!-- Generic Bottom Sheet Modal (Playlists / Artists / Notifications / Create Playlist) -->
+  <div class="sheet-overlay" id="sheet-overlay" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true" id="sheet-card">
+      <div class="sheet-head">
+        <h2 class="section-title" id="sheet-title">Details</h2>
+        <button type="button" class="icon-circle-btn" id="sheet-close-btn" aria-label="Close">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="sheet-body" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- Drag & Drop Audio Overlay -->
+  <div class="global-drop-overlay" id="global-drop-overlay" hidden>
+    <div class="global-drop-box">
+      <span class="material-symbols-outlined icon-filled" style="font-size:48px; color:var(--primary);" aria-hidden="true">cloud_upload</span>
+      <h2 class="section-title">Drop Songs to Upload</h2>
+      <p class="subtitle">Release MP3, WAV, M4A, OGG or FLAC files to save &amp; play inside Xico.</p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js?v=57"></script>
+  <script src="localdb.js?v=57"></script>
+  <script src="audio.js?v=57"></script>
+  <script src="app.js?v=57"></script>
+</body>
+</html>
